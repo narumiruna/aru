@@ -52,7 +52,7 @@ toml_edit = { version = "0.25.13", features = ["serde"] }
 unicode-normalization = "0.1.25"
 url = "2.5"
 walkdir = "2.5"
-zip = { version = "8.6.0", default-features = false, features = ["deflate-flate2"] }
+zip = { version = "9.10.0", default-features = false, features = ["deflate-flate2"] }
 
 [target."cfg(windows)".dependencies]
 windows-sys = { version = "0.61.2", features = [
