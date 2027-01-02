@@ -356,7 +356,10 @@ fn extract_zip(archive: &[u8], binary_name: &str, destination: &Path) -> Result<
     let mut entry = archive
         .by_index(0)
         .map_err(|error| AruError::msg(format!("invalid release archive: {error}")))?;
-    if entry.is_dir() || entry.name() != binary_name || entry.size() > MAX_BINARY_BYTES {
+    if entry.is_dir()
+        || !matches!(entry.name(), Ok(name) if name == binary_name)
+        || entry.size() > MAX_BINARY_BYTES
+    {
         return Err(AruError::msg("release archive has unexpected contents"));
     }
     write_bounded(&mut entry, destination)
